@@ -75,6 +75,41 @@ class University():
             return None
         return max(self.__students.values(), key=lambda s: s.getAverage())
 
+    def showStudents(self):
+        if len(self.__students) == 0:
+            print("no students yet")
+        for student in self.__students.values():
+            print(student)
+            print("----------------")
+
+    def showTeachers(self):
+        if len(self.__teachers) == 0:
+            print("no teachers yet")
+        for teacher in self.__teachers.values():
+            print(teacher)
+            print("----------------")
+
+    def showCourses(self):
+        if len(self.__courses) == 0:
+            print("no courses yet")
+        for course in self.__courses.values():
+            print(course)
+            print("----------------")
+
+    def searchStudent(self,studentId):
+        student = self.findStudent(studentId)
+        if student is None:
+            print("student not found")
+        else:
+            print(student)
+
+    def showTopStudent(self):
+        top = self.getTopStudent()
+        if top is None:
+            print("no students yet")
+        else:
+            print(f"TOP STUDENT: {top.name} {top.surname} ({top.getAverage():.2f})")
+
     @property
     def students(self):
         return list(self.__students.values())
