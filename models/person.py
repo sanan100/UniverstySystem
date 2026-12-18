@@ -4,5 +4,16 @@ class Person():
         self.surname = surname
         self.__age = age
 
+    @property
+    def age(self):
+        return self.__age
+
+    @age.setter
+    def age(self,age):
+        if age > 0:
+            self.__age = age
+        else:
+            print("age must be positive")
+
     def __str__(self):
         return f"NAME: {self.name}\nSURNAME: {self.surname}\nAGE: {self.age}"
