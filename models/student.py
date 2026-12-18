@@ -13,7 +13,7 @@ class Student(Person):
            self.__grades.append(grade)
         else:
              print("greade must be positive ")
-        print("succefly added student")
+        print("succefly added student.")
 
     @property
     def grades(self):
