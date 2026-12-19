@@ -11,11 +11,15 @@ class Enrollment():
         return self.__grade
 
     def setGrade(self,grade):
-        if 0 <= grade <= 100:
-            self.__grade = grade
+        if not 0 <= grade <= 100:
+            print("grade must be between 0 and 100")
+            return
+        if self.__grade is None:
             self.student.addGrade(grade)
         else:
-            print("grade must be between 0 and 100")
+            self.student.updateGrade(self.__grade,grade)
+        self.__grade = grade
+        print("successfully added grade")
 
     def __str__(self):
         grade = self.__grade if self.__grade is not None else "no grade"
