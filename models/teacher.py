@@ -15,6 +15,10 @@ class Teacher(Person):
         else:
             print("teacher already has this course")
 
+    def removeCourse(self,course):
+        if course in self.__courses:
+            self.__courses.remove(course)
+
     @property
     def courses(self):
         return self.__courses.copy()
