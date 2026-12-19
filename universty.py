@@ -47,6 +47,7 @@ class University():
             print("teacher or course not found")
             return
         course.teacher = teacher
+        print("successfully assigned teacher")
 
     def enroll(self,studentId,courseId):
         student = self.findStudent(studentId)
@@ -71,9 +72,10 @@ class University():
         print("enrollment not found")
 
     def getTopStudent(self):
-        if len(self.__students) == 0:
+        graded = [s for s in self.__students.values() if len(s.grades) > 0]
+        if len(graded) == 0:
             return None
-        return max(self.__students.values(), key=lambda s: s.getAverage())
+        return max(graded, key=lambda s: s.getAverage())
 
     def showStudents(self):
         if len(self.__students) == 0:
@@ -106,7 +108,7 @@ class University():
     def showTopStudent(self):
         top = self.getTopStudent()
         if top is None:
-            print("no students yet")
+            print("no graded students yet")
         else:
             print(f"TOP STUDENT: {top.name} {top.surname} ({top.getAverage():.2f})")
 
