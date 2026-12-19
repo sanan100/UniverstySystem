@@ -14,8 +14,11 @@ class Course():
 
     @teacher.setter
     def teacher(self,teacher):
+        if self.__teacher is not None and self.__teacher is not teacher:
+            self.__teacher.removeCourse(self)
         self.__teacher = teacher
-        teacher.addCourse(self)
+        if teacher is not None:
+            teacher.addCourse(self)
 
     def addStudent(self,student):
         if student not in self.__students:
