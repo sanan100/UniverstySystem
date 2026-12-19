@@ -2,7 +2,7 @@ class Person():
     def __init__(self,name,surname,age):
         self.name = name
         self.surname = surname
-        self.__age = age
+        self.age = age
 
     @property
     def age(self):
@@ -13,7 +13,7 @@ class Person():
         if age > 0:
             self.__age = age
         else:
-            print("age must be positive")
+            raise ValueError("age must be positive")
 
     def __str__(self):
         return f"NAME: {self.name}\nSURNAME: {self.surname}\nAGE: {self.age}"
